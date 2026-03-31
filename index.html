@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF6B35" />
+  <title>ਕਹਾਣੀਆਂ — Punjabi Kids Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       PROGRESS BAR (scroll indicator in reader)
+  ════════════════════════════════════════════════════ -->
+  <div id="progress-bar" class="progress-bar" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════
+       WORD POPUP OVERLAY
+  ════════════════════════════════════════════════════ -->
+  <div id="popup-overlay" class="popup-overlay" role="dialog" aria-modal="true" aria-label="Word meaning"></div>
+  <div id="word-popup" class="word-popup" role="dialog" aria-live="polite">
+    <button class="popup-close-btn" id="popup-close" aria-label="Close">✕</button>
+    <div class="popup-word-pa" id="popup-word-pa"></div>
+    <div class="popup-word-en" id="popup-word-en"></div>
+    <div class="popup-meaning" id="popup-meaning"></div>
+    <div class="popup-example" id="popup-example"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       ROOT APP CONTAINER
+  ════════════════════════════════════════════════════ -->
+  <div id="app">
+
+    <!-- ─────────────────────────────────────────────
+         SCREEN 1 · SPLASH
+    ──────────────────────────────────────────────── -->
+    <div id="screen-splash" class="screen screen--splash active" role="main" aria-label="Loading">
+      <div class="splash-inner">
+        <div class="splash-book" aria-hidden="true">📚</div>
+        <h1 class="splash-title-pa">ਕਹਾਣੀਆਂ</h1>
+        <p class="splash-title-en">Punjabi Kids Stories</p>
+        <div class="splash-loader" aria-label="Loading stories">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SCREEN 2 · HOME
+    ──────────────────────────────────────────────── -->
+    <div id="screen-home" class="screen screen--home" role="main" aria-label="Home">
+
+      <!-- APP HEADER ─────────────────────────── -->
+      <header class="app-header" role="banner">
+        <div class="header-inner">
+          <div class="header-brand">
+            <span class="header-logo" aria-hidden="true">📚</span>
+            <div class="header-text">
+              <span class="header-title-pa">ਕਹਾਣੀਆਂ</span>
+              <span class="header-title-en">Punjabi Kids Stories</span>
+            </div>
+          </div>
+          <div class="header-meta">
+            <span class="header-badge" aria-label="70 stories">70 ਕਹਾਣੀਆਂ</span>
+            <span class="header-badge" aria-label="Age 4 to 10">ਉਮਰ 4–10</span>
+          </div>
+        </div>
+        <p class="header-tagline" aria-label="Read, learn and have fun!">
+          ਪੜ੍ਹੋ · ਸਿੱਖੋ · ਮਜ਼ੇ ਕਰੋ 🌟
+        </p>
+      </header>
+
+      <div class="home-body">
+
+        <!-- SEARCH ─────────────────────────── -->
+        <div class="search-wrap" role="search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="ਕਹਾਣੀ ਲੱਭੋ…  Search a story"
+            aria-label="Search stories"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>✕</button>
+        </div>
+
+        <!-- ── GURU STORIES SECTION ──────────── -->
+        <section class="guru-section" aria-labelledby="guru-section-heading">
+          <div class="guru-section-bg" aria-hidden="true"></div>
+
+          <div class="guru-section-head">
+            <span class="guru-khanda" aria-label="Khanda symbol">🪯</span>
+            <div class="guru-section-text">
+              <h2 id="guru-section-heading" class="guru-heading-pa">ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀਆਂ ਕਹਾਣੀਆਂ</h2>
+              <p class="guru-heading-en">Sikh Guru Stories</p>
+            </div>
+            <div class="guru-count" aria-label="20 stories">
+              <span>20</span>
+            </div>
+          </div>
+
+          <!-- Guru story cards — injected by app.js -->
+          <div class="guru-scroll" id="guru-scroll" role="list" aria-label="Guru story cards"></div>
+        </section>
+
+        <!-- ── KIDS STORIES SECTION ──────────── -->
+        <section class="kids-section" aria-labelledby="kids-section-heading">
+
+          <div class="section-head">
+            <div class="section-head-left">
+              <span class="section-icon" aria-hidden="true">🌈</span>
+              <div>
+                <h2 id="kids-section-heading" class="section-title-pa">ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ</h2>
+                <p class="section-title-en">Kids Stories</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORY FILTER TABS ─────────── -->
+          <div class="cat-tabs" role="tablist" aria-label="Story categories" id="cat-tabs">
+            <button class="cat-tab active" role="tab" aria-selected="true"  data-cat="all"         aria-controls="stories-grid">🌈 ਸਾਰੀਆਂ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="animals"     aria-controls="stories-grid">🐾 ਜਾਨਵਰ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="panchtantra" aria-controls="stories-grid">📜 ਪੰਚਤੰਤਰ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="family"      aria-controls="stories-grid">👨‍👩‍👧 ਪਰਿਵਾਰ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="moral"       aria-controls="stories-grid">💎 ਸਿੱਖਿਆ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="nature"      aria-controls="stories-grid">🌿 ਕੁਦਰਤ</button>
+            <button class="cat-tab"        role="tab" aria-selected="false" data-cat="adventure"   aria-controls="stories-grid">⚡ ਸਾਹਸ</button>
+          </div>
+
+          <!-- STORY CARDS GRID — injected by app.js -->
+          <div class="stories-grid" id="stories-grid" role="list" aria-label="Story cards"></div>
+
+          <!-- Empty state shown by JS when search finds nothing -->
+          <div class="empty-state" id="empty-state" hidden aria-live="polite">
+            <div class="empty-state-emoji">😔</div>
+            <p class="empty-state-text-pa">ਕੋਈ ਕਹਾਣੀ ਨਹੀਂ ਮਿਲੀ</p>
+            <p class="empty-state-text-en">No stories found. Try another search.</p>
+          </div>
+
+        </section>
+
+      </div><!-- /home-body -->
+    </div><!-- /screen-home -->
+
+
+    <!-- ─────────────────────────────────────────────
+         SCREEN 3 · STORY READER
+    ──────────────────────────────────────────────── -->
+    <div id="screen-reader" class="screen screen--reader" role="main" aria-label="Story reader">
+
+      <!-- READER HEADER ───────────────────────── -->
+      <header class="reader-header" id="reader-header" role="banner">
+        <button class="reader-back-btn" id="reader-back" aria-label="Go back to home">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="reader-title-block">
+          <div class="reader-title-pa" id="reader-title-pa"></div>
+          <div class="reader-title-en" id="reader-title-en"></div>
+        </div>
+        <div class="reader-header-emoji" id="reader-header-emoji" aria-hidden="true"></div>
+      </header>
+
+      <!-- READER BODY — fully injected by app.js ─ -->
+      <!--
+        app.js will build and insert into #reader-body:
+          · Story illustration (big emoji)
+          · Paragraphs (Punjabi + English, highlighted words)
+          · Vocabulary word cards
+          · Moral / Siksha block
+          · Quiz (2 questions with options)
+          · Completion screen with score & stars
+      -->
+      <div class="reader-body" id="reader-body"></div>
+
+    </div><!-- /screen-reader -->
+
+  </div><!-- /#app -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       JAVASCRIPT — load order matters
+       1. Story data files first
+       2. app.js last (reads the data files)
+  ════════════════════════════════════════════════════ -->
+  <script src="stories-guru.js"></script>
+  <script src="stories-animals.js"></script>
+  <script src="stories-panchtantra.js"></script>
+  <script src="stories-family.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
